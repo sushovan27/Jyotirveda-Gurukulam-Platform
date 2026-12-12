@@ -1,11 +1,10 @@
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Container } from "@/components/site/Container";
 import { BlogPostClient } from "@/components/blog/BlogPostClient";
-import { getPostBySlug, getAllPostSlugs } from "@/lib/wordpress";
+import { BLOG_AUTHOR, escapeHtml, getAllPostSlugs, getPostBySlug, stripHtml } from "@/lib/blog";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -20,21 +19,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getPostBySlug(slug);
   if (!post) return {};
 
-  const title = post.title.rendered.replace(/<[^>]*>?/gm, "");
-  const description = post.excerpt.rendered.replace(/<[^>]*>?/gm, "").trim();
-  const featuredMedia = post._embedded?.["wp:featuredmedia"]?.[0];
-  const ogImage = featuredMedia?.source_url || featuredMedia?.media_details?.sizes?.medium_large?.source_url;
+  const description = post.excerpt || stripHtml(post.content).slice(0, 160);
 
   return {
-    title: `${title} | Jyotirveda Gurukulam`,
+    title: `${post.title} | Jyotirveda Gurukulam`,
     description,
     openGraph: {
-      title,
+      title: post.title,
       description,
-      images: ogImage ? [ogImage] : [],
+      type: "article",
+      publishedTime: post.published_at ?? undefined,
     },
     alternates: {
-      canonical: `https://jyotirvedantagurukulam.in/blog/${slug}`,
+      canonical: `/blog/${slug}`,
     },
   };
 }
@@ -47,17 +44,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
-  const title = post.title.rendered;
-  const content = post.content.rendered;
-  const date = new Date(post.date).toLocaleDateString("en-US", {
+  const date = new Date(post.published_at ?? post.created_at).toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
-
-  const authorName = post._embedded?.author?.[0]?.name || "Jyotirveda Gurukulam";
-  const featuredMedia = post._embedded?.["wp:featuredmedia"]?.[0];
-  const imageUrl = featuredMedia?.source_url || featuredMedia?.media_details?.sizes?.large?.source_url;
 
   return (
     <SiteShell>
@@ -70,14 +61,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             ← Back to Blog
           </Link>
 
-          <BlogPostClient
-            title={title}
-            content={content}
-            date={date}
-            authorName={authorName}
-            imageUrl={imageUrl}
-            altText={featuredMedia?.alt_text}
-          />
+          <BlogPostClient title={escapeHtml(post.title)} content={post.content} date={date} authorName={BLOG_AUTHOR} />
         </Container>
       </main>
     </SiteShell>

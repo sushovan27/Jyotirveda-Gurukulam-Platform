@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { WPPost } from "@/types/wordpress";
+import type { BlogPost } from "@/lib/blog";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -14,7 +14,7 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const } }
 };
 
-export function BlogListClient({ posts }: { posts: WPPost[] }) {
+export function BlogListClient({ posts }: { posts: BlogPost[] }) {
   if (!posts || posts.length === 0) {
     return (
       <motion.div

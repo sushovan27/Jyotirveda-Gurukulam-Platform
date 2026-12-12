@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://jyotirvedantagurukulam.in";
+  const baseUrl = SITE_URL;
 
   return {
     rules: {

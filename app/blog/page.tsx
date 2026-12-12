@@ -4,13 +4,13 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { Container } from "@/components/site/Container";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { BlogListClient } from "@/components/blog/BlogListClient";
-import { getPosts } from "@/lib/wordpress";
+import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Jyotisha Vani | Jyotirveda Gurukulam",
   description: "Wisdom from the Stars. Read our latest articles on Vedic astrology, spirituality, and traditional wisdom.",
   alternates: {
-    canonical: "https://jyotirvedantagurukulam.in/blog",
+    canonical: "/blog",
   },
 };
 

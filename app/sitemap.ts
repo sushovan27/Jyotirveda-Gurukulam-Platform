@@ -1,8 +1,9 @@
+import { SITE_URL } from "@/lib/site";
 import { MetadataRoute } from "next";
-import { getAllPostSlugs } from "@/lib/wordpress";
+import { getAllPostSlugs } from "@/lib/blog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://jyotirvedantagurukulam.in";
+  const baseUrl = SITE_URL;
 
   // Static routes
   const staticRoutes = [

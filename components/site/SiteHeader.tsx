@@ -88,7 +88,7 @@ export function SiteHeader() {
       ].join(" ")}
     >
       <Container className="py-3">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-4 xl:grid-cols-[1fr_auto_1fr]">
           {/* Left: Logo */}
           <Link href="/" className="group flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="relative grid h-9 w-9 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-xl bg-brand-dark text-brand-cream ring-1 ring-brand-gold/40 overflow-hidden transition-transform duration-200 group-hover:scale-105">
@@ -102,7 +102,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Center: Nav Links */}
-          <nav className="hidden items-center justify-center gap-0.5 md:flex">
+          <nav className="hidden items-center justify-center gap-0.5 xl:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -124,7 +124,7 @@ export function SiteHeader() {
           </nav>
 
           {/* Right: Book Consultation + Settings Gear */}
-          <div className="hidden items-center justify-end gap-2 md:flex">
+          <div className="hidden items-center justify-end gap-2 xl:flex">
             <Button href={BOOKING_URL} className="bg-brand-gold text-brand-dark hover:bg-brand-accent">
               Book Consultation
             </Button>
@@ -223,7 +223,7 @@ export function SiteHeader() {
           {/* Mobile hamburger */}
           <button
             type="button"
-            className="rounded-xl p-2 text-brand-dark ring-1 ring-brand-dark/15 transition-all duration-200 hover:bg-brand-dark/5 active:scale-95 md:hidden"
+            className="justify-self-end rounded-xl p-2 text-brand-dark ring-1 ring-brand-dark/15 transition-all duration-200 hover:bg-brand-dark/5 active:scale-95 xl:hidden"
             aria-label="Open menu"
             onClick={() => setOpen((value) => !value)}
           >
@@ -245,7 +245,7 @@ export function SiteHeader() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden md:hidden"
+              className="overflow-hidden xl:hidden"
             >
               <div className="mt-3 rounded-2xl bg-white/80 backdrop-blur-sm p-3 ring-1 ring-brand-dark/10 shadow-lg">
                 <div className="flex flex-col gap-1">

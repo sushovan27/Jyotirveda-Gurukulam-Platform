@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Cinzel, Tiro_Devanagari_Sanskrit } from "next/font/google";
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Jyotirveda Gurukulam" }],
   creator: "Jyotirveda Gurukulam",
   publisher: "Jyotirveda Gurukulam",
-  metadataBase: new URL("https://jyotirvedantagurukulam.in"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/"
   },
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     title: "Jyotirveda Gurukulam | Authentic Vedic Astrology and Kundali Guidance",
     description:
       "Generate your Kundali, understand your dashas, study Jyotisha, and book personalised consultations through a focused digital gurukulam.",
-    url: "https://jyotirvedantagurukulam.in",
+    url: SITE_URL,
     siteName: "Jyotirveda Gurukulam",
     type: "website",
     images: [

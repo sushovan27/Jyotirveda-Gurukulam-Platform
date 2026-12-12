@@ -92,6 +92,20 @@ export type Database = {
           updated_at?: string
         }
       }
+      admins: {
+        Row: {
+          user_id: string
+          created_at: string
+        }
+        Insert: {
+          user_id: string
+          created_at?: string
+        }
+        Update: {
+          user_id?: string
+          created_at?: string
+        }
+      }
       blog_posts: {
         Row: {
           id: string
